@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qadri Gold</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    body {
+      background-color: #f7f5f0;
+      color: #1f1f1f;
+      line-height: 1.6;
+    }
+    header {
+      background-color: #1a1a1a;
+      color: #d4af37;
+      padding: 20px;
+      text-align: center;
+      border-bottom: 3px solid #d4af37;
+    }
+    header h1 {
+      font-size: 28px;
+      letter-spacing: 1px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 0 16px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 24px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      margin-bottom: 20px;
+    }
+    .card h2 {
+      margin-bottom: 12px;
+      color: #1a1a1a;
+      font-size: 20px;
+    }
+    .btn {
+      display: inline-block;
+      background-color: #d4af37;
+      color: #1a1a1a;
+      font-weight: bold;
+      padding: 10px 18px;
+      border-radius: 6px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .btn:hover {
+      background-color: #c29d28;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #666;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Qadri Gold</h1>
+    <p>Craftsmanship, Trust & Timeless Designs</p>
+  </header>
+
+  <div class="container">
+    <div class="card">
+      <h2>Welcome to Qadri Gold</h2>
+      <p>
+        Yeh starter page abhi live deploy ke liye tayar hai. Yahan aap apni collections,
+        rates ya catalog updates aasani se connect kar sakte hain.
+      </p>
+      <button class="btn" onclick="alert('Firebase config ready — yahan apna action jorain.')">
+        Explore Collection
+      </button>
+    </div>
+
+    <div class="card">
+      <h2>Status</h2>
+      <p id="status-text">Waiting for Firebase configuration...</p>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 Qadri Gold. All rights reserved.
+  </footer>
+
+  <!-- Firebase SDK (Modular v10) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC3JBYP61cc-YvkM52u7PcMqFJSB4NFKXI",
+      authDomain: "qadri-gold.firebaseapp.com",
+      projectId: "qadri-gold",
+      storageBucket: "qadri-gold.firebasestorage.app",
+      messagingSenderId: "361490132125",
+      appId: "1:361490132125:web:42c97941ad79416eeaf874",
+      measurementId: "G-593WJ9BWV4"
+    };
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      document.getElementById("status-text").textContent =
+        "Firebase initialized: " + app.options.projectId;
+    } catch (err) {
+      document.getElementById("status-text").textContent =
+        "Firebase setup pending: " + err.message;
+    }
+  </script>
+</body>
+</html>
